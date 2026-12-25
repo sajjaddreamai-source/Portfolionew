@@ -1,0 +1,34 @@
+// Seconds, shot, optional voice-over script. No on-screen subtitles.
+export const narration=[
+  [0,'طرز کار مبدل حرارتی در تأسیسات ساختمان'],
+  [3.4,'تا حالا فکر کردی آب گرم مصرفی ساختمون چطور بدون ترکیب شدن با آب موتورخونه گرم می‌شه؟'],
+  [9.4,'داخل مبدل حرارتی صفحه‌ای، آب گرم موتورخونه و آب سرد مصرفی در کانال‌های مجزا و به‌صورت یکی در میون جریان پیدا می‌کنن.'],
+  [16.9,'حرارت از طریق صفحات فلزی نازک منتقل می‌شه، بدون اینکه دو سیال با هم ترکیب بشن.'],
+  [22.1,'در نتیجه، آب گرم مصرفی ساختمان تأمین می‌شه.'],
+  [25.4,'آرکا تجهیز صدر، تولیدکننده و تأمین‌کننده قطعات مبدل حرارتی صفحه‌ای.']
+] as const;
+export const ArkaPHE:React.FC=()=>{
+ const frame=useCurrentFrame(),t=frame/useVideoConfig().fps;
+ const index=narration.filter(a=>t>=a[0]).length-1;
+ const local=t-narration[index][0],end=narration[index+1]?.[0]??31;
+ const opacity=(index?smooth(local,0,.24):1)*(1-smooth(t,end-.19,end));
+ const label=['طرز کار مبدل حرارتی','دو مدار مجزا','کانال‌های یکی‌درمیان','انتقال حرارت','آب گرم مصرفی','آرکا تجهیز صدر'][index];
+ return <AbsoluteFill style={{background:'radial-gradient(ellipse at 48% 43%,#164a71,#071c33 57%,#030f22)',color:C.white,fontFamily:FONT,textAlign:'center'}}>
+   <div style={{opacity,position:'absolute',inset:0}}>
+     <View3D frame={frame} local={local} index={index}/>
+     <div dir="rtl" style={{position:'absolute',top:205,width:'100%',fontSize:index===5?93:76,fontWeight:800,lineHeight:1.55}}>
+       {label}
+       {index===0&&<div style={{color:C.hot,fontSize:67}}>در تأسیسات ساختمان</div>}
+       <div style={{width:104,height:6,borderRadius:6,background:C.hot,margin:'26px auto'}}/>
+     </div>
+     <div dir="rtl" style={{position:'absolute',width:'100%',top:1390,fontSize:48,fontWeight:700,lineHeight:1.65}}>
+      {index===2&&<><span style={{color:C.hot}}>↓ آب موتورخانه</span>　<span style={{color:C.teal}}>↑ آب مصرفی</span></>}
+      {index===3&&<span style={{color:C.warm}}>پیکان زرد • جهت انتقال گرما</span>}
+      {index===5&&<>تولیدکننده و تأمین‌کننده قطعات<br/><span style={{color:C.hot,fontSize:57}}>مبدل حرارتی صفحه‌ای</span></>}
+      {SHOW_SUBTITLES&&<div style={{fontSize:35,margin:'0 80px'}}>{narration[index][1]}</div>}
+     </div>
+   </div>
+   {NARRATION_DATA_URI&&<Audio src={NARRATION_DATA_URI}/>}
+ </AbsoluteFill>
+};
+export default ArkaPHE;

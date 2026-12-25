@@ -1,0 +1,18 @@
+.projects-card .project-shots{min-height:0;height:257px;max-height:257px;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;scroll-snap-type:y proximity;will-change:scroll-position;transform:none;cursor:ns-resize}
+.projects-card .project-shots::-webkit-scrollbar{display:none}
+.projects-card .shot{position:relative;z-index:1;isolation:isolate}
+.projects-card .shot{scroll-snap-align:start}
+.projects-card .shot-label{position:absolute;right:7px;top:50%;z-index:3;display:block;max-width:calc(100% - 14px);padding:6px 11px;border-radius:16px;background:#f3f4f6;color:#30343c;font:600 10px/1.1 Inter,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 5px 14px #0005;opacity:0;transform:translate(12px,-50%) scale(.94);transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.projects-card .shot:hover .shot-label,.projects-card .shot:focus-visible .shot-label{opacity:1;transform:translate(0,-50%) scale(1)}
+.projects-card .shot.is-active{z-index:4}
+.projects-card .project-preview{height:100%;display:flex;flex-direction:column;justify-content:center;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#706d63,#b5ab94 48%,#334346)}
+.projects-card .project-preview small{margin-bottom:10px;color:#cfeef2;font:700 7px/1 Inter,Arial,sans-serif;letter-spacing:.08em}
+.projects-card .project-preview strong{font-size:15px;line-height:1.05;letter-spacing:-.04em}
+.projects-card .marble-preview{background:linear-gradient(135deg,#b6aa93 0%,#8b9187 45%,#273b40 100%)}
+.projects-card .shot-two{background:linear-gradient(135deg,#1d5269,#d28b4c)}
+.projects-card .shot-three{background:linear-gradient(135deg,#274c62,#b97843)}
+.projects-card .shot-two .mock-screen,.projects-card .shot-three .mock-screen{font-size:9px}
+.projects-card .shot-two .mock-screen b,.projects-card .shot-three .mock-screen b{font-size:14px}
+@media(max-width:720px){.projects-card .project-shots{overflow:visible;height:auto;max-height:none;cursor:default}.projects-card .shot-label{right:5px;padding:5px 8px;font-size:9px}.projects-card .project-preview{padding:10px}.projects-card .project-preview strong{font-size:12px}}
+.projects-card .card-copy{text-align:left}.projects-card .card-copy h3,.projects-card .card-copy p{width:116px}.persian .projects-card .card-copy{direction:rtl;text-align:right}.persian .projects-card .card-copy h3,.persian .projects-card .card-copy p{margin-left:auto;margin-right:0;text-align:right}
+.contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.contact-link{display:inline-flex!important;align-items:center;gap:9px;margin:0!important;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#151921;color:#e5e8ef!important;font-size:12px!important;transition:transform .25s ease,border-color .25s ease,background-color .25s ease}.contact-link:hover{transform:translateY(-3px);border-color:#4b5970;background:#1a202b}.contact-logo{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff}.contact-logo svg{width:15px;height:15px;fill:currentColor}.whatsapp-logo{background:#25d366}.linkedin-logo{background:#0a66c2}.contact-arrow{color:#8db8ff;font-size:14px;line-height:1;margin-inline-start:2px}
